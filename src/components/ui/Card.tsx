@@ -29,7 +29,7 @@ export function Card({
       <Pressable
         onPress={onPress}
         accessibilityRole="button"
-        className={`${baseClasses} active:opacity-95`}
+        className={`${baseClasses} active:opacity-95 web:hover:shadow-card web:cursor-pointer`}
         {...rest}
       >
         {children}

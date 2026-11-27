@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { Trash2 } from 'lucide-react-native';
 
@@ -91,6 +91,7 @@ export function CommentItem({
               disabled={isDeleting}
               accessibilityRole="button"
               accessibilityLabel="Confirm delete comment"
+              hitSlop={{ top: 10, bottom: 10, left: 6, right: 6 }}
               className="px-2 py-1 rounded-control bg-danger active:opacity-80"
             >
               <Text variant="caption" className="text-white font-heading">
@@ -101,6 +102,7 @@ export function CommentItem({
               onPress={() => setConfirmDelete(false)}
               accessibilityRole="button"
               accessibilityLabel="Cancel delete"
+              hitSlop={{ top: 10, bottom: 10, left: 6, right: 6 }}
               className="px-2 py-1 rounded-control active:bg-emerald-50"
             >
               <Text variant="caption" tone="secondary" className="font-heading">
@@ -116,8 +118,10 @@ export function CommentItem({
         <Pressable
           onPress={() => setConfirmDelete(true)}
           accessibilityRole="button"
-          accessibilityLabel="Delete comment"
-          className="p-1.5 rounded-control active:bg-emerald-50 self-start mt-0.5"
+          accessibilityLabel={`Delete comment by ${authorName}`}
+          // 44 px touch target: 16 px icon + 12 px padding + hitSlop 10 per side
+          hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+          className="p-3 -m-1.5 rounded-control active:bg-emerald-50 self-start mt-0.5"
         >
           <Trash2 size={16} strokeWidth={1.75} className="text-fg-muted" />
         </Pressable>

@@ -1,5 +1,6 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { Platform, Pressable, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Send } from 'lucide-react-native';
 
 import { Input, Text } from '../ui';
@@ -13,9 +14,11 @@ export interface CommentInputProps {
  * Sticky bottom bar for composing and posting a comment.
  * Clears the input on successful submit. Disabled while a post is in flight.
  * Max 500 characters enforced client-side (matches DB constraint).
+ * Safe-area aware: adds bottom padding for home indicator / nav bar.
  */
 export function CommentInput({ onSubmit, isSubmitting }: CommentInputProps) {
   const [text, setText] = useState('');
+  const insets = useSafeAreaInsets();
 
   const trimmed = text.trim();
   const canSend = trimmed.length > 0 && trimmed.length <= 500 && !isSubmitting;
@@ -28,9 +31,13 @@ export function CommentInput({ onSubmit, isSubmitting }: CommentInputProps) {
 
   return (
     <View
-      className="border-t border-line bg-white px-4 py-3 flex-row items-end gap-2"
-      // Web: elevate above page scroll
-      style={Platform.OS === 'web' ? { position: 'sticky', bottom: 0 } as never : undefined}
+      className="border-t border-line bg-white px-4 pt-3 flex-row items-end gap-2"
+      style={[
+        // Extra bottom clearance for safe-area (home indicator / nav bar)
+        { paddingBottom: Math.max(insets.bottom, 12) },
+        // Web: elevate above page scroll
+        Platform.OS === 'web' ? ({ position: 'sticky', bottom: 0 } as never) : undefined,
+      ]}
     >
       <View className="flex-1">
         <Input

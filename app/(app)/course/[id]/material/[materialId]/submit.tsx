@@ -143,6 +143,7 @@ export default function SubmitExerciseScreen() {
           onPress={() => router.back()}
           accessibilityRole="button"
           accessibilityLabel="Go back"
+          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
           className="mb-6 self-start p-1.5 -ml-1 rounded-control active:bg-emerald-50"
         >
           <ArrowLeft size={24} strokeWidth={1.75} className="text-fg" />
@@ -186,18 +187,23 @@ export default function SubmitExerciseScreen() {
   };
 
   return (
-    <Screen scroll>
-      <View className="flex-row items-center gap-3 mb-6">
-        <Pressable
-          onPress={() => router.back()}
-          accessibilityRole="button"
-          accessibilityLabel="Go back"
-          className="p-1.5 -ml-1 rounded-control active:bg-emerald-50"
-        >
-          <ArrowLeft size={24} strokeWidth={1.75} className="text-fg" />
-        </Pressable>
-        <Text variant="h2" className="text-ink flex-1">Submit exercise</Text>
-      </View>
+    <Screen
+      scroll
+      header={
+        <>
+          <Pressable
+            onPress={() => router.back()}
+            accessibilityRole="button"
+            accessibilityLabel="Go back"
+            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+            className="p-1.5 -ml-1 rounded-control active:bg-emerald-50"
+          >
+            <ArrowLeft size={24} strokeWidth={1.75} className="text-fg" />
+          </Pressable>
+          <Text variant="title" className="font-heading text-ink">Submit exercise</Text>
+        </>
+      }
+    >
 
       <Card className="mb-6 gap-2">
         <Text variant="title" className="text-ink">{material.title}</Text>

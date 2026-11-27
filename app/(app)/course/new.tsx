@@ -100,24 +100,28 @@ export default function CreateCourseScreen() {
 
   return (
     <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       className="flex-1"
     >
-      <Screen scroll className="py-6">
-        {/* Header: back button + title (UX-4) */}
-        <View className="flex-row items-center mb-6">
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Go back"
-            onPress={() => router.back()}
-            className="mr-3 p-1.5 -ml-1 rounded-control active:bg-emerald-50"
-          >
-            <ArrowLeft size={24} className="text-fg" />
-          </Pressable>
-          <Text variant="h2" className="text-ink">
-            Create course
-          </Text>
-        </View>
+      <Screen
+        scroll
+        header={
+          <>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Go back"
+              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+              onPress={() => router.back()}
+              className="p-1.5 -ml-1 rounded-control active:bg-emerald-50"
+            >
+              <ArrowLeft size={24} className="text-fg" />
+            </Pressable>
+            <Text variant="title" className="font-heading text-ink">
+              Create course
+            </Text>
+          </>
+        }
+      >
 
         {createdCourse ? (
           /* Success Card displaying prominent auto-generated join code */
@@ -133,7 +137,7 @@ export default function CreateCourseScreen() {
               Share this auto-generated join code with your students so they can enroll:
             </Text>
 
-            <View className="bg-emerald-50 border border-line rounded-card p-4 items-center justify-center my-3">
+            <Card className="bg-emerald-50 p-4 items-center justify-center my-3">
               <Text variant="small" tone="muted" className="mb-1">
                 Student join code
               </Text>
@@ -145,6 +149,7 @@ export default function CreateCourseScreen() {
                 onPress={() => handleCopyJoinCode(createdCourse.join_code)}
                 accessibilityRole="button"
                 accessibilityLabel="Copy join code"
+                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                 className="mt-2 active:opacity-75"
               >
                 <Badge
@@ -159,7 +164,7 @@ export default function CreateCourseScreen() {
                   className={copiedCode ? 'bg-emerald-200' : 'bg-emerald-100'}
                 />
               </Pressable>
-            </View>
+            </Card>
 
             <Button
               label="View course"

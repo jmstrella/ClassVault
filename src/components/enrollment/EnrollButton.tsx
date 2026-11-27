@@ -25,7 +25,7 @@ export function EnrollButton({ className = '', fullWidth = false }: EnrollButton
   return (
     <Button
       variant="secondary"
-      label="Join a course"
+      label="Join course"
       icon={<UserPlus size={20} className="text-action" />}
       fullWidth={fullWidth}
       className={className}

@@ -65,7 +65,7 @@ export default function ProfileScreen() {
       {/* Sign out section with inline confirmation step */}
       <View className="mb-8">
         {showConfirm ? (
-          <View className="p-4 bg-white rounded-card border border-line">
+          <Card className="p-4">
             <Text variant="body" className="font-heading text-ink text-center mb-3">
               Sign out of ClassVault?
             </Text>
@@ -86,7 +86,7 @@ export default function ProfileScreen() {
                 onPress={handleSignOut}
               />
             </View>
-          </View>
+          </Card>
         ) : (
           <Button
             variant="secondary"

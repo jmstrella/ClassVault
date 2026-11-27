@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -43,23 +43,28 @@ export default function EnrollScreen() {
 
   return (
     <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       className="flex-1"
     >
-      <Screen scroll className="py-6">
-        <View className="flex-row items-center mb-6">
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Go back"
-            onPress={() => router.back()}
-            className="mr-3 p-1.5 -ml-1 rounded-control active:bg-emerald-50"
-          >
-            <ArrowLeft size={24} className="text-fg" />
-          </Pressable>
-          <Text variant="h2" className="text-ink">
-            Join a course
-          </Text>
-        </View>
+      <Screen
+        scroll
+        header={
+          <>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Go back"
+              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+              onPress={() => router.back()}
+              className="p-1.5 -ml-1 rounded-control active:bg-emerald-50"
+            >
+              <ArrowLeft size={24} className="text-fg" />
+            </Pressable>
+            <Text variant="title" className="font-heading text-ink">
+              Join a course
+            </Text>
+          </>
+        }
+      >
 
         <View className="mb-6">
           <Input

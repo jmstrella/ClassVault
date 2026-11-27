@@ -35,6 +35,7 @@ export function Segmented({
           <Pressable
             key={option.value}
             accessibilityRole="tab"
+            accessibilityLabel={option.label}
             accessibilityState={{ selected: isSelected }}
             onPress={() => onChange(option.value)}
             className={`flex-1 items-center justify-center min-h-11 py-2 px-3 rounded-control ${
