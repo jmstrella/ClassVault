@@ -57,16 +57,16 @@ export function MaterialRow({
     if (!showStatus || !isExercise) return null;
     const status = material.submission_status ?? 'not_submitted';
     if (status === 'graded' && material.grade !== undefined) {
-      return <Badge label={`Graded: ${material.grade}`} className="bg-emerald-100" />;
+      return <Badge label={`Graded: ${material.grade}`} className="bg-emerald-100 self-center" />;
     }
     if (status === 'submitted') {
-      return <Badge label="Submitted" className="bg-emerald-100" />;
+      return <Badge label="Submitted" className="bg-emerald-100 self-center" />;
     }
-    return <Badge label="Not submitted" className="bg-emerald-50" />;
+    return <Badge label="Not submitted" className="bg-emerald-50 self-center" />;
   };
 
-  return (
-    <Card onPress={isDeleting ? undefined : onPress} className="flex-row items-center gap-3 py-3">
+  const cardContent = (
+    <>
       <View className="w-10 h-10 rounded-control bg-emerald-50 items-center justify-center shrink-0">
         <IconComponent size={20} strokeWidth={1.75} className="text-brand" />
       </View>
@@ -79,23 +79,48 @@ export function MaterialRow({
         </Text>
       </View>
       {renderStatusBadge()}
-      {onDelete ? (
-        isDeleting ? (
+    </>
+  );
+
+  // When a delete button is present, the outer Card must be a plain View so the
+  // delete Pressable is not nested inside another role="button" element (CD-5).
+  // The tappable area for opening the file becomes an inner Pressable instead.
+  if (onDelete) {
+    return (
+      <Card className="flex-row items-center gap-3 py-3">
+        <Pressable
+          onPress={isDeleting ? undefined : onPress}
+          accessibilityRole="button"
+          accessibilityLabel={`${material.title}, ${isExercise ? 'exercise' : 'presentation'}`}
+          className="flex-row items-center gap-3 flex-1"
+        >
+          {cardContent}
+        </Pressable>
+        {isDeleting ? (
           <ActivityIndicator size="small" color={brandColor} />
         ) : (
           <Pressable
             onPress={() => onDelete(material.id, material.file_path, material.title)}
             accessibilityRole="button"
-            accessibilityLabel="Delete material"
+            accessibilityLabel={`Delete ${material.title}`}
             className="p-2.5 rounded-control active:bg-emerald-50"
             hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
           >
             <Trash2 size={20} strokeWidth={1.75} className="text-danger" />
           </Pressable>
-        )
-      ) : (
-        <ChevronRight size={20} strokeWidth={1.75} className="text-fg-muted shrink-0" />
-      )}
+        )}
+      </Card>
+    );
+  }
+
+  return (
+    <Card
+      onPress={isDeleting ? undefined : onPress}
+      className="flex-row items-center gap-3 py-3"
+      accessibilityLabel={`${material.title}, ${isExercise ? 'exercise' : 'presentation'}`}
+    >
+      {cardContent}
+      <ChevronRight size={20} strokeWidth={1.75} className="text-fg-muted shrink-0" />
     </Card>
   );
 }

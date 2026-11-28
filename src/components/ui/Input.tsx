@@ -25,6 +25,7 @@ export function Input({
   helperText,
   errorText,
   secureTextEntry,
+  placeholder,
   containerClassName = '',
   className = '',
   onFocus,
@@ -64,6 +65,10 @@ export function Input({
       >
         <TextInput
           secureTextEntry={effectiveSecure}
+          placeholder={placeholder}
+          // Associate the visual label with the field for screen readers (UX-4).
+          // No accessibilityRole: TextInput already announces as an editable field.
+          accessibilityLabel={label ?? placeholder}
           className={`flex-1 font-body text-body text-fg py-2.5 ${className}`.trim()}
           onFocus={(e) => {
             setIsFocused(true);
@@ -96,7 +101,13 @@ export function Input({
       </View>
 
       {hasError ? (
-        <Text variant="caption" tone="danger" className="mt-1">
+        // polite live region so TalkBack announces validation errors when they appear
+        <Text
+          variant="caption"
+          tone="danger"
+          className="mt-1"
+          accessibilityLiveRegion="polite"
+        >
           {errorText}
         </Text>
       ) : helperText ? (

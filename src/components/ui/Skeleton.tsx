@@ -94,6 +94,9 @@ export function Skeleton({
 
   return (
     <Animated.View
+      // Skeleton is a decorative loading placeholder — hidden from screen readers
+      accessibilityElementsHidden={true}
+      importantForAccessibility="no-hide-descendants"
       style={[{ width, height, opacity }]}
       className={`bg-emerald-100 ${roundedClass} ${className}`.trim()}
     />

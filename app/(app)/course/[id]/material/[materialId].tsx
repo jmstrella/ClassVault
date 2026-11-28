@@ -115,6 +115,7 @@ export default function MaterialDetailScreen() {
           onPress={() => router.back()}
           accessibilityRole="button"
           accessibilityLabel="Go back"
+          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
           className="mb-6 self-start p-1.5 -ml-1 rounded-control active:bg-emerald-50"
         >
           <ArrowLeft size={24} strokeWidth={1.75} className="text-fg" />
@@ -205,7 +206,32 @@ export default function MaterialDetailScreen() {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       className="flex-1"
     >
-      <Screen edges={['top', 'left', 'right']} className="flex-1">
+      <Screen
+        edges={['top', 'left', 'right']}
+        className="flex-1"
+        header={
+          <>
+            <Pressable
+              onPress={() => router.back()}
+              accessibilityRole="button"
+              accessibilityLabel="Go back"
+              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+              className="p-1.5 -ml-1 rounded-control active:bg-emerald-50"
+            >
+              <ArrowLeft size={24} strokeWidth={1.75} className="text-fg" />
+            </Pressable>
+            <View className="flex-1 justify-center">
+              <Text variant="title" className="font-heading text-ink" numberOfLines={1}>
+                {material.title}
+              </Text>
+              <Badge
+                label={material.type === 'presentation' ? 'Presentation' : 'Exercise'}
+                className="bg-emerald-100 self-start mt-1"
+              />
+            </View>
+          </>
+        }
+      >
         <FlatList
           ref={listRef}
           data={[]}
@@ -214,27 +240,6 @@ export default function MaterialDetailScreen() {
           keyboardShouldPersistTaps="handled"
           ListHeaderComponent={
             <View className="pb-4">
-
-              {/* ── Header ── */}
-              <View className="flex-row items-start gap-3 mb-4">
-                <Pressable
-                  onPress={() => router.back()}
-                  accessibilityRole="button"
-                  accessibilityLabel="Go back"
-                  className="p-1.5 -ml-1 mt-0.5 rounded-control active:bg-emerald-50"
-                >
-                  <ArrowLeft size={24} strokeWidth={1.75} className="text-fg" />
-                </Pressable>
-                <View className="flex-1 gap-2">
-                  <Text variant="h2" className="text-ink">
-                    {material.title}
-                  </Text>
-                  <Badge
-                    label={material.type === 'presentation' ? 'Presentation' : 'Exercise'}
-                    className="bg-emerald-100 self-start"
-                  />
-                </View>
-              </View>
 
               {/* ── File info card ── */}
               <Card className="mb-4 gap-2">

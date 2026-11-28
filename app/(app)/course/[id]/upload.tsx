@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import {
   ActivityIndicator,
+  KeyboardAvoidingView,
+  Platform,
   Pressable,
   ScrollView,
   View,
@@ -188,7 +190,7 @@ function BatchItemCard({
       {item.status === 'uploading' ? (
         <View className="flex-row items-center gap-2">
           <ActivityIndicator size="small" />
-          <Text variant="caption" tone="brand">Uploading…</Text>
+          <Text variant="caption" className="text-action">Uploading…</Text>
         </View>
       ) : null}
 
@@ -281,39 +283,20 @@ function BatchSummaryCard({
 function UploadHeader({
   activeType,
   isUploading,
-  onBack,
   onTypeChange,
 }: {
   activeType: MaterialType;
   isUploading: boolean;
-  onBack: () => void;
   onTypeChange: (type: MaterialType) => void;
 }) {
   return (
-    <>
-      <View className="flex-row items-center gap-3 mb-6">
-        <Pressable
-          onPress={onBack}
-          accessibilityRole="button"
-          accessibilityLabel="Go back"
-          className="p-1.5 -ml-1 rounded-control active:bg-emerald-50"
-          disabled={isUploading}
-        >
-          <ArrowLeft size={24} strokeWidth={1.75} className="text-fg" />
-        </Pressable>
-        <Text variant="h1" className="text-ink">
-          Upload material
-        </Text>
-      </View>
-
-      <View className="mb-6">
-        <Segmented
-          options={TYPE_OPTIONS}
-          value={activeType}
-          onChange={(val) => onTypeChange(val as MaterialType)}
-        />
-      </View>
-    </>
+    <View className="mb-6">
+      <Segmented
+        options={TYPE_OPTIONS}
+        value={activeType}
+        onChange={(val) => onTypeChange(val as MaterialType)}
+      />
+    </View>
   );
 }
 
@@ -513,14 +496,38 @@ export default function UploadMaterialScreen() {
   ).length;
 
   return (
-    <Screen edges={['top', 'left', 'right']}>
-      <ScrollView showsVerticalScrollIndicator={false} className="pb-10">
-        <UploadHeader
-          activeType={activeType}
-          isUploading={isUploading}
-          onBack={() => router.back()}
-          onTypeChange={setActiveType}
-        />
+    <Screen edges={['top', 'left', 'right']}
+      header={
+        <>
+          <Pressable
+            onPress={() => router.back()}
+            accessibilityRole="button"
+            accessibilityLabel="Go back"
+            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+            className="p-1.5 -ml-1 rounded-control active:bg-emerald-50"
+            disabled={isUploading}
+          >
+            <ArrowLeft size={24} strokeWidth={1.75} className="text-fg" />
+          </Pressable>
+          <Text variant="title" className="font-heading text-ink">
+            Upload material
+          </Text>
+        </>
+      }
+    >
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        className="flex-1"
+      >
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          contentContainerClassName="pb-10"
+        >
+          <UploadHeader
+            activeType={activeType}
+            isUploading={isUploading}
+            onTypeChange={setActiveType}
+          />
 
         {uploadSummary ? (
           <BatchSummaryCard
@@ -570,7 +577,8 @@ export default function UploadMaterialScreen() {
             />
           </>
         )}
-      </ScrollView>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </Screen>
   );
 }

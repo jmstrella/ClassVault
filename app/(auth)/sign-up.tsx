@@ -167,7 +167,7 @@ export default function SignUpScreen() {
         </View>
 
         {serverError ? (
-          <Text variant="small" tone="danger" className="mb-4 text-center">
+          <Text variant="small" tone="danger" className="mb-4 text-center" accessibilityLiveRegion="polite">
             {serverError}
           </Text>
         ) : null}

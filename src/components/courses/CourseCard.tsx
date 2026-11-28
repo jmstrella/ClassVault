@@ -47,33 +47,13 @@ export function CourseCard({ course, role, onPress }: CourseCardProps) {
     }
   };
 
-  return (
-    <Card onPress={onPress} className="space-y-2">
-      <View className="flex-row items-center justify-between">
-        <Badge label={course.code} />
-
-        {isInstructor ? (
-          <Pressable
-            onPress={handleCopyCode}
-            accessibilityRole="button"
-            accessibilityLabel={`Copy join code ${course.join_code}`}
-            className="active:opacity-75"
-          >
-            <Badge
-              label={copied ? 'Copied!' : `Code: ${course.join_code}`}
-              icon={
-                copied ? (
-                  <Check size={14} className="text-action" />
-                ) : (
-                  <Copy size={14} className="text-action" />
-                )
-              }
-              className={copied ? 'bg-emerald-200' : 'bg-emerald-100'}
-            />
-          </Pressable>
-        ) : null}
-      </View>
-
+  // On web, React Native Web 0.21 renders every Pressable as <button type="button">
+  // regardless of accessibilityRole. A pressable Card wrapping a pressable copy badge
+  // produces nested <button> elements, which is invalid HTML and causes a hydration
+  // error in React 19. Fix: Card is a plain View; the main tap target is an inner
+  // Pressable, and the copy Pressable sits beside it as a sibling. (CD-5)
+  const mainContent = (
+    <>
       <Text variant="title" className="text-ink font-heading mt-1">
         {course.title}
       </Text>
@@ -105,6 +85,47 @@ export function CourseCard({ course, role, onPress }: CourseCardProps) {
           </View>
         )}
       </View>
+    </>
+  );
+
+  return (
+    <Card className="space-y-2">
+      {/* Header row: course code badge + copy button (instructor only) */}
+      <View className="flex-row items-center justify-between">
+        <Badge label={course.code} />
+
+        {isInstructor ? (
+          <Pressable
+            onPress={handleCopyCode}
+            accessibilityRole="button"
+            accessibilityLabel={`Copy join code ${course.join_code}`}
+            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+            className="active:opacity-75"
+          >
+            <Badge
+              label={copied ? 'Copied!' : `Code: ${course.join_code}`}
+              icon={
+                copied ? (
+                  <Check size={14} className="text-action" />
+                ) : (
+                  <Copy size={14} className="text-action" />
+                )
+              }
+              className={copied ? 'bg-emerald-200' : 'bg-emerald-100'}
+            />
+          </Pressable>
+        ) : null}
+      </View>
+
+      {/* Main tappable body — full-width so the touch target covers the card content */}
+      <Pressable
+        onPress={onPress}
+        accessibilityRole="button"
+        accessibilityLabel={`Open course ${course.title}`}
+        className="web:cursor-pointer active:opacity-90"
+      >
+        {mainContent}
+      </Pressable>
     </Card>
   );
 }

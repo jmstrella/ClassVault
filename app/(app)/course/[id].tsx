@@ -247,7 +247,7 @@ export default function CourseDetailScreen() {
   if (courseLoading) {
     return (
       <Screen scroll>
-        <View className="flex-row items-center gap-3 mb-6">
+        <View className="flex-row items-center gap-3 mb-4">
           <Skeleton width={24} height={24} rounded="full" />
           <Skeleton width={80} height={24} rounded="full" />
         </View>
@@ -265,6 +265,7 @@ export default function CourseDetailScreen() {
           onPress={() => router.back()}
           accessibilityRole="button"
           accessibilityLabel="Go back"
+          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
           className="mb-6 self-start p-1.5 -ml-1 rounded-control active:bg-emerald-50"
         >
           <ArrowLeft size={24} strokeWidth={1.75} className="text-fg" />
@@ -337,7 +338,7 @@ export default function CourseDetailScreen() {
                 {isOpening ? (
                   <View className="absolute inset-0 bg-white/70 rounded-card flex-row items-center justify-center gap-2">
                     <ActivityIndicator size="small" color={brandColor} />
-                    <Text variant="small" tone="brand">Opening…</Text>
+                    <Text variant="small" className="text-action">Opening…</Text>
                   </View>
                 ) : null}
               </View>
@@ -371,6 +372,7 @@ export default function CourseDetailScreen() {
                 onPress={() => router.push(`/course/${id}/material/${item.id}` as unknown as Href)}
                 accessibilityRole="button"
                 accessibilityLabel="View details and comments"
+                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                 className="flex-row items-center justify-end px-2 py-1"
               >
                 <Text variant="caption" tone="secondary">
@@ -387,10 +389,125 @@ export default function CourseDetailScreen() {
   // ── Full screen render ────────────────────────────────────────────────
 
   return (
-    <Screen edges={['top', 'left', 'right']}>
+    <Screen
+      edges={['top', 'left', 'right']}
+      header={
+        <>
+          <Pressable
+            onPress={() => router.back()}
+            accessibilityRole="button"
+            accessibilityLabel="Go back"
+            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+            className="p-1.5 -ml-1 rounded-control active:bg-emerald-50"
+          >
+            <ArrowLeft size={24} strokeWidth={1.75} className="text-fg" />
+          </Pressable>
+          <View className="flex-1 justify-center">
+            <Badge label={course.code} />
+          </View>
+          <View>
+            <UploadButton
+              courseId={course.id}
+              instructorId={course.instructor_id}
+              defaultTab={activeTab}
+            />
+          </View>
+        </>
+      }
+    >
       <FlatList
-        data={[]}
-        renderItem={() => null}
+        data={[{ key: 'body' }]}
+        keyExtractor={(item) => item.key}
+        renderItem={() => (
+          <View className="pb-4">
+            {renderMaterials()}
+
+              {/* ── Student: leave course ── */}
+              {isStudent ? (
+                <View className="mt-8">
+                  {confirmLeave ? (
+                    <Card className="gap-3">
+                      <Text variant="body" className="text-ink font-heading">
+                        Leave {course.title}?
+                      </Text>
+                      <Text variant="small" tone="secondary">
+                        You will lose access to all materials and your submissions.
+                      </Text>
+                      {actionError ? (
+                        <Text variant="caption" tone="danger">{actionError}</Text>
+                      ) : null}
+                      <View className="flex-row gap-2">
+                        <Button
+                          variant="danger"
+                          label="Leave course"
+                          loading={isLeaving}
+                          onPress={handleConfirmLeave}
+                        />
+                        <Button
+                          variant="ghost"
+                          label="Cancel"
+                          onPress={() => {
+                            setConfirmLeave(false);
+                            setActionError(null);
+                          }}
+                        />
+                      </View>
+                    </Card>
+                  ) : (
+                    <Button
+                      variant="ghost"
+                      label="Leave course"
+                      icon={<LogOut size={18} strokeWidth={1.75} className="text-fg-secondary" />}
+                      onPress={() => setConfirmLeave(true)}
+                    />
+                  )}
+                </View>
+              ) : null}
+
+              {/* ── Instructor: delete course ── */}
+              {isOwner ? (
+                <View className="mt-6 border-t border-line pt-6">
+                  {confirmDelete ? (
+                    <Card className="gap-3 border-danger">
+                      <Text variant="body" className="text-ink font-heading">
+                        Delete {course.title}?
+                      </Text>
+                      <Text variant="small" tone="secondary">
+                        This will permanently remove all materials, files, enrollments,
+                        submissions, and comments. This cannot be undone.
+                      </Text>
+                      {actionError ? (
+                        <Text variant="caption" tone="danger">{actionError}</Text>
+                      ) : null}
+                      <View className="flex-row gap-2">
+                        <Button
+                          variant="danger"
+                          label="Delete course"
+                          loading={isDeleting}
+                          onPress={handleConfirmDelete}
+                        />
+                        <Button
+                          variant="ghost"
+                          label="Cancel"
+                          onPress={() => {
+                            setConfirmDelete(false);
+                            setActionError(null);
+                          }}
+                        />
+                      </View>
+                    </Card>
+                  ) : (
+                    <Button
+                      variant="ghost"
+                      label="Delete course"
+                      icon={<Trash2 size={18} strokeWidth={1.75} className="text-danger" />}
+                      onPress={() => setConfirmDelete(true)}
+                    />
+                  )}
+                </View>
+              ) : null}
+          </View>
+        )}
         scrollEnabled={true}
         showsVerticalScrollIndicator={false}
         refreshControl={
@@ -402,27 +519,7 @@ export default function CourseDetailScreen() {
           />
         }
         ListHeaderComponent={
-          <View className="pb-10">
-
-            {/* ── Back + badge ── */}
-            <View className="flex-row items-center gap-3 mb-4">
-              <Pressable
-                onPress={() => router.back()}
-                accessibilityRole="button"
-                accessibilityLabel="Go back"
-                className="p-1.5 -ml-1 rounded-control active:bg-emerald-50"
-              >
-                <ArrowLeft size={24} strokeWidth={1.75} className="text-fg" />
-              </Pressable>
-              <Badge label={course.code} />
-              <View className="ml-auto">
-                <UploadButton
-                  courseId={course.id}
-                  instructorId={course.instructor_id}
-                  defaultTab={activeTab}
-                />
-              </View>
-            </View>
+          <View className="pb-4">
 
             {/* ── Title + instructor ── */}
             <Text variant="h2" className="text-ink mb-1">
@@ -460,6 +557,7 @@ export default function CourseDetailScreen() {
                     onPress={handleCopyCode}
                     accessibilityRole="button"
                     accessibilityLabel="Copy join code"
+                    hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                     className="active:opacity-75"
                   >
                     <Badge
@@ -545,6 +643,7 @@ export default function CourseDetailScreen() {
                               onPress={() => setConfirmRemoveStudent(student)}
                               accessibilityRole="button"
                               accessibilityLabel={`Remove student ${student.full_name}`}
+                              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                               className="p-2 rounded-control active:bg-emerald-50"
                             >
                               <UserMinus size={20} strokeWidth={1.75} className="text-danger" />
@@ -567,99 +666,10 @@ export default function CourseDetailScreen() {
             />
 
             {/* ── Materials list ── */}
-            {renderMaterials()}
-
-            {/* ── Student: leave course ── */}
-            {isStudent ? (
-              <View className="mt-8">
-                {confirmLeave ? (
-                  <Card className="gap-3">
-                    <Text variant="body" className="text-ink font-heading">
-                      Leave {course.title}?
-                    </Text>
-                    <Text variant="small" tone="secondary">
-                      You will lose access to all materials and your submissions.
-                    </Text>
-                    {actionError ? (
-                      <Text variant="caption" tone="danger">{actionError}</Text>
-                    ) : null}
-                    <View className="flex-row gap-2">
-                      <Button
-                        variant="danger"
-                        label="Leave course"
-                        loading={isLeaving}
-                        onPress={handleConfirmLeave}
-                      />
-                      <Button
-                        variant="ghost"
-                        label="Cancel"
-                        onPress={() => {
-                          setConfirmLeave(false);
-                          setActionError(null);
-                        }}
-                      />
-                    </View>
-                  </Card>
-                ) : (
-                  <Button
-                    variant="ghost"
-                    label="Leave course"
-                    icon={<LogOut size={18} strokeWidth={1.75} className="text-fg-secondary" />}
-                    onPress={() => setConfirmLeave(true)}
-                  />
-                )}
-              </View>
-            ) : null}
-
-            {/* ── Instructor: delete course ── */}
-            {isOwner ? (
-              <View className="mt-6 border-t border-line pt-6">
-                {confirmDelete ? (
-                  <Card className="gap-3 border-danger">
-                    <Text variant="body" className="text-ink font-heading">
-                      Delete {course.title}?
-                    </Text>
-                    <Text variant="small" tone="secondary">
-                      This will permanently remove all materials, files, enrollments,
-                      submissions, and comments. This cannot be undone.
-                    </Text>
-                    {actionError ? (
-                      <Text variant="caption" tone="danger">{actionError}</Text>
-                    ) : null}
-                    <View className="flex-row gap-2">
-                      <Button
-                        variant="danger"
-                        label="Delete course"
-                        loading={isDeleting}
-                        onPress={handleConfirmDelete}
-                      />
-                      <Button
-                        variant="ghost"
-                        label="Cancel"
-                        onPress={() => {
-                          setConfirmDelete(false);
-                          setActionError(null);
-                        }}
-                      />
-                    </View>
-                  </Card>
-                ) : (
-                  <Button
-                    variant="ghost"
-                    label="Delete course"
-                    icon={<Trash2 size={18} strokeWidth={1.75} className="text-danger" />}
-                    onPress={() => setConfirmDelete(true)}
-                  />
-                )}
-              </View>
-            ) : null}
-
+            {/* Rendered in the FlatList body item below */}
           </View>
         }
       />
     </Screen>
   );
 }
-
-
-

@@ -72,7 +72,7 @@ export function Button({
       accessibilityState={{ disabled: isInactive, busy: loading }}
       className={`min-h-12 px-4 py-2.5 rounded-control flex-row items-center justify-center ${containerClass} ${
         fullWidth ? 'w-full' : 'self-start'
-      } ${isInactive ? 'opacity-50' : ''} ${className}`.trim()}
+      } ${isInactive ? 'opacity-50' : ''} web:cursor-pointer web:focus-visible:ring-2 web:focus-visible:ring-action web:focus-visible:outline-none ${className}`.trim()}
       {...rest}
     >
       {loading ? (

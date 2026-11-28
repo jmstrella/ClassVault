@@ -1,4 +1,4 @@
-﻿import { useCallback } from 'react';
+import { useCallback } from 'react';
 import { FlatList, RefreshControl, View } from 'react-native';
 import { useRouter, useFocusEffect, type Href } from 'expo-router';
 import { AlertCircle, BookOpen, Plus } from 'lucide-react-native';
@@ -102,10 +102,6 @@ export default function CoursesScreen() {
           icon={BookOpen}
           title="No courses yet"
           message="Ask your instructor for the join code."
-          action={{
-            label: 'Join a course',
-            onPress: () => router.push('/enroll' as unknown as Href),
-          }}
         />
       );
     }
@@ -138,7 +134,7 @@ export default function CoursesScreen() {
 
   return (
     <Screen>
-      <View className="flex-row items-center justify-between mb-4">
+      <View className="flex-row items-center justify-between mb-6">
         <Text variant="h1" className="text-ink">
           Courses
         </Text>
