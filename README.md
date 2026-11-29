@@ -1,8 +1,12 @@
+<div align="center">
+
 # ClassVault
 
-> *Every class file, in one vault.* — A role-based Learning Management System (LMS) for Instructors and Students, built mobile-first with Expo and Supabase.
+Every class file, in one vault — a role-based LMS for instructors and students.
 
 📱 **Android APK** *(link)* &nbsp;&nbsp;·&nbsp;&nbsp; 🌐 **Web App** *(link)*
+
+</div>
 
 ---
 
@@ -67,7 +71,7 @@
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/kurtscp/ClassVault.git
+git clone [https://github.com/kurtscp/ClassVault.git](https://github.com/kurtscp/ClassVault.git)
 cd ClassVault
 
 # 2. Install dependencies
@@ -117,7 +121,7 @@ Both keys are available under **Supabase Dashboard → Project Settings → API*
 | **Styling** | NativeWind v4 + Tailwind CSS 3.4 |
 | **Backend & DB** | Supabase (PostgreSQL, Auth, Row Level Security, Private Storage) |
 | **Icons & Fonts** | `lucide-react-native`, Plus Jakarta Sans, Inter |
-| **Deployment** | EAS Build (Android `.apk`), Vercel / Netlify (Web) |
+| **Deployment** | EAS Build (Android `.apk`), Static Web Export (`dist/`) |
 
 ---
 
