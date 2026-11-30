@@ -4,7 +4,7 @@
 
 Every class file, in one vault — a role-based LMS for instructors and students.
 
-📱 **Android APK** *(link)* &nbsp;&nbsp;·&nbsp;&nbsp; 🌐 **Web App** *(link)*
+📱 **[Download Android APK](https://expo.dev/artifacts/eas/Gwi-w4kXcfXU_SamuuGBg3eyd5O5WmInovkuc3zRVVI.apk)** 
 
 </div>
 
