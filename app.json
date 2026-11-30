@@ -42,6 +42,17 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "428b2077-67fa-4457-bc0d-6624f98e4517"
+      }
+    },
+    "owner": "jmestrella"
   }
 }
